@@ -53,7 +53,7 @@ O Meshtastic em geral permite que qualquer rádio com acesso a uma rede TCP/IP p
 
 
 
-> O servidor MQTT português permite o envio (Uplink) e a receção (Downlink) de mensagens sem alterar o número de saltos disponíveis. Noutras redes Meshtastic, como em Espanha, o Downlink não é permitido.
+> O servidor MQTT da Comunidade Meshtastic Portugal permite o envio (Uplink) e a receção (Downlink) de mensagens sem alterar o número de saltos disponíveis. Noutras redes Meshtastic, como em Espanha, o Downlink não é permitido.
 >
 > O servidor público internacional do Meshtastic aplica a [Zero-Hop Policy](https://meshtastic.org/docs/software/integrations/mqtt/#zero-hop-policy). No Downlink, o servidor coloca a zero o número de saltos disponíveis, impedindo que a mensagem se propague pela rede RF.
 >
@@ -73,9 +73,9 @@ O Meshtastic em geral permite que qualquer rádio com acesso a uma rede TCP/IP p
 
 >A comunicação entre o rádio e o MQTT necessita de uma ligação TCP/IP. Essa ligação pode ser direta, para rádios que tenham rede (Wi-Fi por exemplo) ou feita através da aplicação usando o que se chama "proxy do cliente".
 
->O servidor MQTT em uso em Portugal tem restrições geográficas. Em princípio só permite ligações de pontos nacionais. Isto pode impedir a utilização direta a viajantes portugueses no estrangeiro, sendo naturalmente possível usar uma VPN nacional para efetivar a ligação. Estas limitações foram impostas na sequência de ataques de SPAM feitos ao serviço.
+> O servidor MQTT da Comunidade Meshtastic Portugal só aceita ligações de endereços IP associados a Portugal ou a Espanha. A localização é determinada pelo endereço IP da ligação, não pelo GPS do rádio. Para conhecer as restantes restrições, consulta [Limites do servidor MQTT](limites-mqtt.md).
 
->O servidor MQTT em uso em Portugal tem mecanismos preventivos de SPAM malicioso ou por má configuração. Se um rádio estiver constantemente a enviar a posição por exemplo o servidor pode reduzir a cadência de pacotes que deixa passar para os subscritores.
+>O servidor MQTT da Comunidade Meshtastic Portugal tem mecanismos preventivos de SPAM malicioso ou por má configuração. Se um rádio estiver constantemente a enviar a posição por exemplo o servidor pode reduzir a cadência de pacotes que deixa passar para os subscritores.
 
 ## Como passam as mensagens no MQTT?
 
@@ -239,7 +239,7 @@ Refira-se ainda que ao desativar o "Disponibilizar no MQTT" estamos a assumir qu
 
 ### Usar canais "só" RF
 
-O bloqueio dos canais cujo nome termina em `_RF` é uma política do broker MQTT português. A regra distingue maiúsculas de minúsculas. Por exemplo, o broker recusa mensagens do canal `Portugal_RF`, mas o sufixo `_rf` de `Portugal_rf` não ativa esta regra. Outros brokers podem aplicar regras diferentes.
+O bloqueio dos canais cujo nome termina em `_RF` é uma política do servidor MQTT da Comunidade Meshtastic Portugal. A regra distingue maiúsculas de minúsculas. Por exemplo, o broker recusa mensagens do canal `Portugal_RF`, mas o sufixo `_rf` de `Portugal_rf` não ativa esta regra. Outros brokers podem aplicar regras diferentes.
 
 À data da escrita, esta funcionalidade está em Beta. Pode consultar a lista de [canais comunitários](https://meshtastic.pt/channels). Note-se que qualquer grupo de utilizadores pode acordar ter um canal "só RF" se todos se comprometerem a não ativar o Uplink e o Downlink para esse canal.
 

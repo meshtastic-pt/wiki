@@ -14,7 +14,7 @@
         },
         {
           "title": "Rede",
-          "pages": ["rede/zero-cost-hops", "rede/mqtt"]
+          "pages": ["rede/zero-cost-hops", "rede/mqtt", "rede/limites-mqtt"]
         },
         {
           "title": "Software da Comunidade",
